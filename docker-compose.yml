@@ -1,0 +1,15 @@
+services:
+  phoenix:
+    image: arizephoenix/phoenix:latest
+    container_name: agentguard-phoenix
+    ports:
+      - "6006:6006" # Phoenix UI & OTLP HTTP collector (/v1/traces)
+      - "4317:4317" # OTLP gRPC collector
+    environment:
+      - PHOENIX_WORKING_DIR=/mnt/data
+      - PHOENIX_ENABLE_AUTH=false
+    volumes:
+      - phoenix_data:/mnt/data
+
+volumes:
+  phoenix_data:

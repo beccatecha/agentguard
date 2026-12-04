@@ -10,4 +10,8 @@ dependencies = [
     "langchain-openai>=0.2.10",
     "pydantic>=2.9.0",
     "python-dotenv>=1.0.1",
+    "opentelemetry-api>=1.28.0",
+    "opentelemetry-sdk>=1.28.0",
+    "opentelemetry-exporter-otlp-proto-http>=1.28.0",
+    "openinference-instrumentation-langchain>=0.1.30",
 ]
