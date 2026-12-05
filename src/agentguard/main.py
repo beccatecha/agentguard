@@ -15,6 +15,7 @@ class AlertRequest(BaseModel):
 
 class TriageResponse(BaseModel):
     alert: str
+    status: str = "ok"
     tools_called: list[str]
     loop_count: int
     token_burn: int
