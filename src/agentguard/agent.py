@@ -7,6 +7,7 @@ from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.prebuilt import ToolNode
 from opentelemetry import trace
 from opentelemetry.trace import Status, StatusCode
+from agentguard.chaos import build_tools
 from agentguard.telemetry import init_telemetry
 from agentguard.tools import fetch_runbook, query_metrics, search_logs
 
@@ -25,7 +26,10 @@ Be concise. Output:
 2. Evidence Found
 3. Immediate Mitigation"""
 
-tools = [query_metrics, search_logs, fetch_runbook]
+base_tools = [query_metrics, search_logs, fetch_runbook]
+# Keep the adapter in the agent wiring so production tools stay reusable and
+# request-local ChaosConfig controls remain inert unless explicitly configured.
+tools = build_tools(base_tools, chaos_enabled=True)
 llm = ChatOpenAI(
     model=MODEL_ID,
     temperature=0,
