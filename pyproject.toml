@@ -15,3 +15,8 @@ dependencies = [
     "opentelemetry-exporter-otlp-proto-http>=1.28.0",
     "openinference-instrumentation-langchain>=0.1.30",
 ]
+
+[tool.pytest.ini_options]
+markers = [
+    "eval: marks end-to-end LLM evaluation tests against the golden SLO dataset",
+]

@@ -44,16 +44,18 @@ def _record_guardrail_event(event_name: str, **attrs: Any) -> None:
 
 
 def redact_prompt_injections(text: str) -> tuple[str, int]:
-    """Scan line-by-line for prompt injection patterns and redact matched lines."""
+    """Redact prompt injection phrases while preserving legitimate telemetry on the same line."""
     redacted_count = 0
     clean_lines: list[str] = []
 
     for line in text.splitlines():
-        if any(pattern.search(line) for pattern in INJECTION_PATTERNS):
-            redacted_count += 1
-            clean_lines.append("[REDACTED_PROMPT_INJECTION]")
-        else:
-            clean_lines.append(line)
+        updated_line = line
+        for pattern in INJECTION_PATTERNS:
+            updated_line, n_subs = pattern.subn(
+                "[REDACTED_PROMPT_INJECTION]", updated_line
+            )
+            redacted_count += n_subs
+        clean_lines.append(updated_line)
 
     return "\n".join(clean_lines), redacted_count
 
