@@ -41,8 +41,8 @@ def _get_judge():
         model="gpt-4o-mini",
         temperature=0,
         max_retries=5,
-        api_key=os.getenv("API_KEY"),
-        base_url=os.getenv("OPENAI_API_BASE"),
+        api_key=os.getenv("API_KEY") or os.getenv("OPENAI_API_KEY"),
+        base_url=os.getenv("OPENAI_API_BASE") or None,
     )
     return base_judge.with_structured_output(JudgeVerdict)
 

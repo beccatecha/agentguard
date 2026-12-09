@@ -99,8 +99,10 @@ pip install -e . pytest numpy
 
 Create a `.env` file at the repository root:
 ```env
-API_KEY=your_openai_compatible_api_key
-OPENAI_API_BASE=https://openai.com
+OPENAI_API_KEY=sk-your-openai-key
+# Optional (if using an OpenAI-compatible proxy/gateway):
+# API_KEY=your_gateway_key
+# OPENAI_API_BASE=https://your-gateway/v1
 OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:6006/v1/traces
 ```
 

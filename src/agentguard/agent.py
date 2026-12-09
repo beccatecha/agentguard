@@ -49,8 +49,8 @@ base_llm = ChatOpenAI(
     model=MODEL_ID,
     temperature=0,
     max_retries=5,
-    api_key=os.getenv("API_KEY"),
-    base_url=os.getenv("OPENAI_API_BASE"),
+    api_key=os.getenv("API_KEY") or os.getenv("OPENAI_API_KEY"),
+    base_url=os.getenv("OPENAI_API_BASE") or None,
 )
 llm_with_tools = base_llm.bind_tools(tools)
 
